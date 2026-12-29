@@ -13,6 +13,10 @@ class SmartPhone extends ElectronicItem{
     ) {
         parent::__construct($name, $price, $sku, $warrantyMonths);
     }
-    
+
+     public function getSummary(): string
+    {
+        return parent::getSummary() . ", Storage: {$this->storageGB}GB";
+    }
 
 }
