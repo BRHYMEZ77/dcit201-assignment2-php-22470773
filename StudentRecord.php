@@ -28,5 +28,15 @@ class StudentRecord {
     {
         return $this->name;
     }
-}
 
+   public function addScore(string $courseCode, float $score): bool
+    {
+        if (!preg_match('/^[A-Z]{4} \d{3}$/D', $courseCode)
+            || $score < 0 || $score > 100
+            || isset($this->scores[$courseCode])) {
+            return false;
+        }
+        $this->scores[$courseCode] = $score;
+        return true;
+    }
+}
