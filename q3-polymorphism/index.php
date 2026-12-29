@@ -26,3 +26,10 @@ foreach ($payments as $payment) {
 }
 
 printf('Total fees: GHS %.2f%s', $totalFees, PHP_EOL);
+
+try {
+    new MobileMoney(Network::Telecel, '12345');
+    echo 'Error: the invalid number was accepted.', PHP_EOL;
+} catch (InvalidArgumentException $e) {
+    echo 'Rejected: ', $e->getMessage(), PHP_EOL;
+}
