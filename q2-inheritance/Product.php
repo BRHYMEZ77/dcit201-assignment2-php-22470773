@@ -23,4 +23,13 @@ class Product {
     {
         return sprintf('%s (%s) - GHS %.2f', $this->name, $this->sku, $this->price);
     }
+
+    public function applyDiscount(float $percent): void
+    {
+        if ($percent < 0 || $percent > 100) {
+            throw new InvalidArgumentException('Discount must be between 0 and 100.');
+        }
+
+        $this->price -= $this->price * ($percent / 100);
+    }
 }
