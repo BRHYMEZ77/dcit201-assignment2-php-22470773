@@ -91,3 +91,40 @@ Gave me this error message:
 Fatal error: Cannot override final method Product::getSku() in C:\Users\gerra\dcit201-assignment2-php-22470773\q2-inheritance\FoodItem.php on line 26
 
 The reason for the error message is that getSku() is declared final in Product, which means no subclass may redefine it. PHP checks this when it loads the FoodItem class, so the script stops before any output is printed. This guarantees that every product reports its SKU in the same way. Upon taking it of FoodItem the program continues to run as normal.
+
+
+Question 3 - Polymorphism
+
+How To Run:
+
+type 'cd q3-polymorphism' in a powershell terminal.
+then type 'php index.php' in a powershell terminal.
+
+Outputs:
+First output;
+Amount: GHS 200.00     Method: Card ending 1234     Fee: GHS 5.00      Total: GHS 205.00
+Amount: GHS 200.00     Method: Cash Payment     Fee: GHS 0.00      Total: GHS 200.00
+Amount: GHS 200.00     Method: Bank Transfer     Fee: GHS 3.50      Total: GHS 203.50
+Total fees: GHS 10.50
+
+Second output;
+Amount: GHS 200.00     Method: Cash Payment     Fee: GHS 0.00      Total: GHS 200.00
+Amount: GHS 200.00     Method: Bank Transfer     Fee: GHS 3.50      Total: GHS 203.50
+Total fees: GHS 10.50
+Rejected: Invalid phone number '12345': it must be 10 digits starting with 0.
+
+ReadMe QUestions:
+
+checkout() accepts any object that implements the PaymentMethod interface. The interface guarantees that the object has getName() and getFee(), so the function can call them without knowing the class and each class writes its own version of those to methods.
+
+What to change and not change when adding a new payment type like a gift voucher:
+
+What to change;
+-A new class, for example GiftVoucher implements PaymentMethod, with its own getName() and getFee().
+-A require_once for that class and a new GiftVoucher object where it is used (here, index.php).
+
+What not to change;
+checkout(), the PaymentMethod interface and the Network enum.
+
+
+Question 4 - Abstraction
