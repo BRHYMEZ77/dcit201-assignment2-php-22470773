@@ -128,3 +128,71 @@ checkout(), the PaymentMethod interface and the Network enum.
 
 
 Question 4 - Abstraction
+
+How to Run:
+type 'cd q4-polymorphism' in a powershell terminal.
+then type 'php index.php' in a powershell terminal.
+
+Outputs:
+First Output;
+--- CsvExporter ---
+Name,Lab 1,Lab 2,Total
+Ama Mensah,18,17,35
+Kofi Boateng,15,19,34
+Esi Owusu,20,16,36
+Number of records: 3. Generated on 2026-12-29
+Saved to: output/lab_scores.csv
+
+--- MarkdownExporter ---
+# Lab Scores
+
+| Name | Lab 1 | Lab 2 | Total |
+| --- | --- | --- | --- |
+| Ama Mensah | 18 | 17 | 35 |
+| Kofi Boateng | 15 | 19 | 34 |
+| Esi Owusu | 20 | 16 | 36 |
+
+Number of records: 3. Generated on 2026-12-29
+Saved to: output/lab_scores.md
+
+--- Instantiating the abstract class ---
+
+Output from using Try/Catch:
+In line Error message;
+Cannot instantiate abstract class ReportExporter.intelephense(P1098)
+Cannot instantiate abstract class 'ReportExporter'PHP(PHP2401)
+
+Output containing error message;
+--- CsvExporter ---
+Name,Lab 1,Lab 2,Total
+Ama Mensah,18,17,35
+Kofi Boateng,15,19,34
+Esi Owusu,20,16,36
+Number of records: 3. Generated on 2026-12-29
+Saved to: output/lab_scores.csv
+
+--- MarkdownExporter ---
+# Lab Scores
+
+| Name | Lab 1 | Lab 2 | Total |
+| --- | --- | --- | --- |
+| Ama Mensah | 18 | 17 | 35 |
+| Kofi Boateng | 15 | 19 | 34 |
+| Esi Owusu | 20 | 16 | 36 |
+
+Number of records: 3. Generated on 2026-12-29
+Saved to: output/lab_scores.md
+
+--- Instantiating the abstract class ---
+Caught: Cannot instantiate abstract class ReportExporter
+
+
+ReadMe Questions:
+export() is final because it locks in the fixed report sequence so that child classes cannot reorder or skip steps whereas formatHeader and formatRow are abstract because their formatting varies by output type, forcing each subclass to implement its own version.
+
+Exportable- It serves as an interface and it holds no method bodies.It indicates what a function or class can do.
+ReportExporter - Serves as the abstract class and holds codes and abstract methods.It cannot be instantiated.
+Timestampable- It is the trait and it holds code. It enables reusability of codes.
+
+Use Of AI:
+I used AI to aid me and guide me throughout the coding processes, help me correct mistakes, clean up the codes and breakdown the concepts and reasons behind certains methods and help me to understand the errors I encountered. I also used it to help me provide good explanations to the ReadMe questions.
