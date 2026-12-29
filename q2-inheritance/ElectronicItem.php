@@ -12,4 +12,10 @@ class ElectronicItem extends Product{
     ) {
         parent::__construct($name, $price, $sku);
     }
+
+      public function getSummary(): string
+    {
+        return parent::getSummary() . ", Warranty: {$this->warrantyMonths} months";
+    }
 }
+
