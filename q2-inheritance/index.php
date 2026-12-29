@@ -1,8 +1,8 @@
 <?php
 //Gerrard Nii Odartey Mills-Lamptey, 22470773, Question 2
-
+require_once __DIR__ . '/Product.php';
 require_once __DIR__ . '/FoodItem.php';
-require_once __DIR__ .'ElectronicItem';
+require_once __DIR__ . '/ElectronicItem.php';
 require_once __DIR__ . '/SmartPhone.php';
 
 $rice    = new FoodItem('Jasmine Rice 5kg', 120.00, 'FD-001', '2027-08-31');
