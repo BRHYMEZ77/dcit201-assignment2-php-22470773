@@ -21,6 +21,23 @@ class MarkdownExporter extends ReportExporter {
 
     protected function formatRow(array $row): string
     {
+            $cells = array_map(
+            fn ($value) => str_replace(['|', "\r\n", "\n"], ['\|', ' ', ' '], (string) $value),
+            $row
+        );
+
+        return '| ' . implode(' | ', $cells) . ' |';
+    }
+
+    protected function formatFooter(int $count): string
+    {
+            return "\n" . parent::formatFooter($count);
+    }
+
+    public function getFileExtension(): string
+    {
+        return 'md';
+    }
 
  
 }
