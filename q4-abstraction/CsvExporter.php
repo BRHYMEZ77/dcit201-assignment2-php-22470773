@@ -19,5 +19,16 @@ class CsvExporter extends ReportExporter{
     {
         return 'csv';
     }
-    
+
+      private function escape(mixed $value): string
+    {
+        $value = (string) $value;
+
+        if (strpbrk($value, ",\"\r\n") === false) {
+            return $value;
+        }
+
+        return '"' . str_replace('"', '""', $value) . '"';
+    }
+
 }
