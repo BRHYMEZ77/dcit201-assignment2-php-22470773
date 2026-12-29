@@ -5,11 +5,28 @@ declare (strict_types= 1);
 
 class StudentRecord {
    private array $scores = [];
-   public function __construct(public readonly string $studentId, private string $name){
-    if (!preg_match('/^\d{8}$/D', $studentId)) {
-        throw new InvalidArgumentException("Student ID must be an 8-digit number.");
-    };
-    
+
+   public function __construct(public readonly string $studentId, private string $name)
+   {
+        if (!preg_match('/^\d{8}$/D', $studentId)) {
+            throw new InvalidArgumentException("Student ID must be an 8-digit number.");
+        }
+
+        $this->setName($name);
    }
+
+    public function setName(string $name): void
+    {
+        $name = trim($name);
+        if ($name === '') {
+            throw new InvalidArgumentException('Name cannot be empty.');
+        }
+        $this->name = $name;
+    }
+
+    public function getName(): string
+    {
+        return $this->name;
+    }
 }
 
