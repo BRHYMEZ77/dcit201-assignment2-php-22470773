@@ -9,4 +9,15 @@ class CsvExporter extends ReportExporter{
     {
         return $this->formatRow($columns);
     }
+
+    protected function formatRow(array $row): string
+    {
+        return implode(',', array_map([$this, 'escape'], $row));
+    }
+
+    public function getFileExtension(): string
+    {
+        return 'csv';
+    }
+    
 }
