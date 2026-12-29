@@ -22,5 +22,20 @@ abstract class ReportExporter implements Exportable{
         return "Number of records: $count. " . $this->stamp($this->date);
     }
 
-    
+        final public function export(array $rows): string
+    {
+
+       $columns = $rows === [] ? [] : array_keys(reset($rows));
+
+        $lines = [$this->formatHeader($columns)];
+
+        foreach ($rows as $row) {
+            $lines[] = $this->formatRow($row);
+        }
+
+        $lines[] = $this->formatFooter(count($rows));
+
+        return implode("\n", $lines) . "\n";
+    }
+
 }
