@@ -1,19 +1,22 @@
 <?php
 // Gerrard Nii Odartey Mills-Lamptey, 22470773, Question 1
 
-declare (strict_types= 1);
+declare(strict_types=1);
 
-class StudentRecord {
-   private array $scores = [];
+class StudentRecord
+{
+    private array $scores = [];
 
-   public function __construct(public readonly string $studentId, private string $name)
-   {
+    public function __construct(
+        public readonly string $studentId,
+        private string $name
+    ) {
         if (!preg_match('/^\d{8}$/D', $studentId)) {
             throw new InvalidArgumentException("Student ID must be an 8-digit number.");
         }
 
         $this->setName($name);
-   }
+    }
 
     public function setName(string $name): void
     {
@@ -29,7 +32,7 @@ class StudentRecord {
         return $this->name;
     }
 
-   public function addScore(string $courseCode, float $score): bool
+    public function addScore(string $courseCode, float $score): bool
     {
         if (!preg_match('/^[A-Z]{4} \d{3}$/D', $courseCode)
             || $score < 0 || $score > 100
@@ -61,7 +64,7 @@ class StudentRecord {
     public function getGrade(string $courseCode): string
     {
         $score = $this->getScore($courseCode);
-         return match (true) {
+        return match (true) {
             $score === null => 'N/A',
             $score >= 80 => 'A',
             $score >= 75 => 'B+',
